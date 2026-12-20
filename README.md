@@ -1,64 +1,99 @@
 # Tiny Flask Notes API
 
-A small Python Flask web app with three GET routes.
+## Project Overview
 
-## Requirements
+A simple Python Flask web application with three API endpoints. The application is containerized using Docker.
 
-- Python 3.9+
-- pip
+## Technologies Used
 
-## Setup
+- Python 3.12
+- Flask
+- Docker
+- Git & GitHub
+
+## Features
+
+- Welcome message endpoint
+- Notes API (in-memory storage)
+- Health check endpoint
+- Docker containerization
+
+## Project Structure
+
+```text
+tiny-flask-notes-api/
+│
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+└── README.md
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Returns a welcome message |
+| GET | `/notes` | Returns a list of notes |
+| GET | `/health` | Returns application health status |
+
+## Run Locally
+
+Install dependencies:
 
 ```bash
-# Create and activate a virtual environment
-python -m venv .venv
-
-# Windows PowerShell
-.venv\\Scripts\\Activate.ps1
-
-# macOS / Linux
-source .venv/bin/activate
-
-# Install dependencies
 pip install -r requirements.txt
 ```
 
-## Run the application
+Start the application:
 
 ```bash
 python app.py
 ```
 
-The app runs at `http://127.0.0.1:8000`.
+Application URL:
 
-## API routes
+`http://localhost:8000`
 
-| Method | Route | Response |
-|---|---|---|
-| GET | `/` | Welcome message |
-| GET | `/notes` | List of notes stored in memory |
-| GET | `/health` | `{"status": "ok"}` |
+## Docker Setup
 
-## Test the routes
-
-Open these addresses in your browser, or use curl:
+### 1. Build Docker Image
 
 ```bash
-curl http://127.0.0.1:8000/
-curl http://127.0.0.1:8000/notes
-curl http://127.0.0.1:8000/health
+docker build -t tiny-flask-notes .
 ```
 
-## Note about storage
+### 2. Run Docker Container
 
-Notes are stored in a Python list in application memory. They are not saved to a database or file, so they reset when the application restarts.
-
-## Project structure
-
-```text
-tiny-flask-notes-api/
-├── app.py
-├── requirements.txt
-├── .gitignore
-└── README.md
+```bash
+docker run -d -p 8000:8000 --name notes-app tiny-flask-notes
 ```
+
+### 3. Verify Running Container
+
+```bash
+docker ps
+```
+
+### 4. Test API Endpoints
+
+Open the following URLs in your browser:
+
+- http://localhost:8000/
+- http://localhost:8000/notes
+- http://localhost:8000/health
+
+### 5. Stop and Remove Container
+
+```bash
+docker stop notes-app
+docker rm notes-app
+```
+
+## Docker Image and Container
+
+- Image Name: `tiny-flask-notes`
+- Container Name: `notes-app`
+- Application Port: `8000`
