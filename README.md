@@ -62,19 +62,20 @@ Application URL:
 ### 1. Build Docker Image
 
 ```bash
-docker build -t tiny-flask-notes .
+docker build -t devdeploy .
 ```
 
 ### 2. Run Docker Container
 
 ```bash
-docker run -d -p 8000:8000 --name notes-app tiny-flask-notes
+docker run -d -p 8000:8000 --name notes-app devdeploy:latest
 ```
 
 ### 3. Verify Running Container
 
 ```bash
 docker ps
+docker logs notes-app
 ```
 
 ### 4. Test API Endpoints
@@ -94,6 +95,6 @@ docker rm notes-app
 
 ## Docker Image and Container
 
-- Image Name: `tiny-flask-notes`
+- Image Name: `devdeploy`
 - Container Name: `notes-app`
 - Application Port: `8000`
