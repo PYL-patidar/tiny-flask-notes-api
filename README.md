@@ -29,7 +29,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-The app runs at `http://127.0.0.1:5000`.
+The app runs at `http://127.0.0.1:8000`.
 
 ## API routes
 
@@ -44,9 +44,9 @@ The app runs at `http://127.0.0.1:5000`.
 Open these addresses in your browser, or use curl:
 
 ```bash
-curl http://127.0.0.1:5000/
-curl http://127.0.0.1:5000/notes
-curl http://127.0.0.1:5000/health
+curl http://127.0.0.1:8000/
+curl http://127.0.0.1:8000/notes
+curl http://127.0.0.1:8000/health
 ```
 
 ## Note about storage
