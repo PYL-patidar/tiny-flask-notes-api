@@ -1,8 +1,6 @@
 # Tiny Flask Notes API
 
-## Project Overview
-
-A simple Python Flask web application with three API endpoints. The application is containerized using Docker.
+A simple Python Flask application with three API endpoints. The application is containerized using Docker.
 
 ## Technologies Used
 
@@ -17,6 +15,7 @@ A simple Python Flask web application with three API endpoints. The application 
 - Notes API (in-memory storage)
 - Health check endpoint
 - Docker containerization
+- Network access using local IP
 
 ## Project Structure
 
@@ -62,13 +61,13 @@ Application URL:
 ### 1. Build Docker Image
 
 ```bash
-docker build -t devdeploy .
+docker build -t tiny-flask-notes .
 ```
 
 ### 2. Run Docker Container
 
 ```bash
-docker run -d -p 8000:8000 --name notes-app devdeploy:latest
+docker run -d -p 8000:8000 --name notes-app tiny-flask-notes
 ```
 
 ### 3. Verify Running Container
@@ -80,21 +79,55 @@ docker logs notes-app
 
 ### 4. Test API Endpoints
 
-Open the following URLs in your browser:
+Open these URLs in your browser:
 
 - http://localhost:8000/
 - http://localhost:8000/notes
 - http://localhost:8000/health
 
-### 5. Stop and Remove Container
+### 5. Access Using Local Network IP
+
+The application can also be accessed using your system's local IPv4 address.
+
+Find your IP address using PowerShell:
+
+```powershell
+ipconfig
+```
+
+Find the IPv4 address under your active Wi-Fi adapter.
+
+Example:
+
+```text
+IPv4 Address: 192.168.1.5
+```
+
+Access the endpoints:
+
+- `http://192.168.1.5:8000/`
+- `http://192.168.1.5:8000/notes`
+- `http://192.168.1.5:8000/health`
+
+**Note:** Network access depends on firewall settings and network configuration. Use your actual local IP instead of the example address.
+
+### 6. Stop and Remove Container
+
+Stop the container:
 
 ```bash
 docker stop notes-app
+```
+
+Remove the container:
+
+```bash
 docker rm notes-app
 ```
 
-## Docker Image and Container
+## Docker Configuration
 
-- Image Name: `devdeploy`
+- Image Name: `tiny-flask-notes`
 - Container Name: `notes-app`
 - Application Port: `8000`
+- Host Binding: `0.0.0.0`
