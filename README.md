@@ -1,32 +1,40 @@
 # Tiny Flask Notes API
 
-A simple Python Flask application with three API endpoints. The application is containerized using Docker.
+A REST API built using Python and Flask, containerized with Docker and integrated with PostgreSQL for persistent data storage. Docker Compose is used to manage the application and database services.
 
-## Technologies Used
+## Tech Stack
 
 - Python 3.12
 - Flask
-- Docker
+- PostgreSQL
+- Docker & Docker Compose
 - Git & GitHub
 
 ## Features
 
-- Welcome message endpoint
-- Notes API (in-memory storage)
-- Health check endpoint
-- Docker containerization
-- Network access using local IP
+- Flask application with welcome and health check endpoints.
+- Create and retrieve notes using API endpoints.
+- Store notes in a PostgreSQL database.
+- Configure database credentials using environment variables.
+- Automatic database table creation.
+- Database connection retry mechanism.
+- Docker-based application containerization.
+- Manage Flask and PostgreSQL services using Docker Compose.
+- Persistent database storage using Docker volumes.
 
 ## Project Structure
 
 ```text
 tiny-flask-notes-api/
 │
-├── app.py
-├── requirements.txt
+├── app/
+│   └── ...
 ├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
 ├── .dockerignore
 ├── .gitignore
+├── .env
 └── README.md
 ```
 
@@ -35,99 +43,88 @@ tiny-flask-notes-api/
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | Returns a welcome message |
-| GET | `/notes` | Returns a list of notes |
-| GET | `/health` | Returns application health status |
-
-## Run Locally
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Start the application:
-
-```bash
-python app.py
-```
-
-Application URL:
-
-`http://localhost:8000`
+| POST | `/notes` | Adds a new note |
+| GET | `/notes` | Displays saved notes |
+| GET | `/health` | Checks application status |
 
 ## Docker Setup
 
-### 1. Build Docker Image
+### Build Docker Image
 
 ```bash
 docker build -t tiny-flask-notes .
 ```
 
-### 2. Run Docker Container
+### Run Docker Container
 
 ```bash
 docker run -d -p 8000:8000 --name notes-app tiny-flask-notes
 ```
 
-### 3. Verify Running Container
+### Check Running Container
 
 ```bash
 docker ps
 docker logs notes-app
 ```
 
-### 4. Test API Endpoints
+## Docker Compose Setup
 
-Open these URLs in your browser:
+The application uses two services:
 
-- http://localhost:8000/
-- http://localhost:8000/notes
-- http://localhost:8000/health
+| Service | Description |
+|---|---|
+| app | Runs the Flask application |
+| db | Runs the PostgreSQL database |
 
-### 5. Access Using Local Network IP
+### 1. Configure Environment Variables
 
-The application can also be accessed using your system's local IPv4 address.
+Create a `.env` file and add your database credentials.
 
-Find your IP address using PowerShell:
+The `.env` file is excluded from Git using `.gitignore`.
+
+### 2. Build and Start Services
+
+```bash
+docker compose up --build
+```
+
+### 3. Verify Data Persistence
+
+Stop the services:
+
+```bash
+docker compose down
+```
+
+Start them again:
+
+```bash
+docker compose up -d
+```
+
+Previously saved notes remain available because PostgreSQL data is stored in a named Docker volume.
+
+## Local Network Access
+
+Find your local IPv4 address using PowerShell:
 
 ```powershell
 ipconfig
 ```
 
-Find the IPv4 address under your active Wi-Fi adapter.
-
-Example:
+Access the application using:
 
 ```text
-IPv4 Address: 192.168.1.5
+http://<your-local-ip>:8000
 ```
 
-Access the endpoints:
+Network access depends on firewall and network configuration.
 
-- `http://192.168.1.5:8000/`
-- `http://192.168.1.5:8000/notes`
-- `http://192.168.1.5:8000/health`
-
-**Note:** Network access depends on firewall settings and network configuration. Use your actual local IP instead of the example address.
-
-### 6. Stop and Remove Container
-
-Stop the container:
+## Stop and Remove Containers
 
 ```bash
-docker stop notes-app
+docker compose down
 ```
 
-Remove the container:
-
-```bash
-docker rm notes-app
-```
-
-## Docker Configuration
-
-- Image Name: `tiny-flask-notes`
-- Container Name: `notes-app`
-- Application Port: `8000`
-- Host Binding: `0.0.0.0`
+**Note:** Avoid using `docker compose down -v` when you want to preserve database data.

@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16
+    restart: always
+    ports:
+      - 5432:5432
+    env_file:
+      - .env
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - notesapp-nw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  notesapp:
+    build: .
+    ports:
+      - 8000:8000
+    env_file:
+      - .env
+    networks:
+      - notesapp-nw
+    depends_on:
+      db:
+        condition: service_healthy
+    pull_policy: always
+    
+
+networks:
+  notesapp-nw:
+volumes:
+  db-data:
