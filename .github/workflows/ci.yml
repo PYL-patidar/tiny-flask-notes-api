@@ -54,6 +54,7 @@ jobs:
 
   
   Build-and-push: 
+    needs: [Lint, Test]
     name: Build and Push
     runs-on: ubuntu:latest
     steps:
