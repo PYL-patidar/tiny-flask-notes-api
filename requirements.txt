@@ -1,2 +1,5 @@
 flask
 psycopg[binary]
+gunicorn
+pytest
+ruff
