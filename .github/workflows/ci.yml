@@ -1,4 +1,4 @@
-Name: Notes APP CI
+name: Notes APP CI
 
 on:
   push:
