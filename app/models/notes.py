@@ -1,6 +1,7 @@
 import logging
 import os
 import time
+
 import psycopg
 
 logger = logging.getLogger(__name__)
