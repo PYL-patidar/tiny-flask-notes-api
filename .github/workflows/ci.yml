@@ -77,5 +77,5 @@ jobs:
           file: Dockerfile
           push: true
           tags: |
-            ${{ vars.DOCKERHUB_USER }}/devdeploy:latest
+            ${{ vars.DOCKERHUB_USER }}/devdeploy:optimized
             ${{ vars.DOCKERHUB_USER }}/devdeploy:${{ github.sha }}
